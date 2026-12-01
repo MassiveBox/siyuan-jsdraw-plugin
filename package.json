@@ -11,6 +11,7 @@
     "dev": "run-p dev:app dev:kernel",
     "dev:app": "cross-env NODE_ENV=development VITE_SOURCEMAP=inline VITE_BUILD_TARGET=app vite build --watch",
     "dev:kernel": "cross-env NODE_ENV=development VITE_SOURCEMAP=inline VITE_BUILD_TARGET=kernel vite build --watch",
+    "check-release-notes": "node --no-warnings ./scripts/check_release_notes.js",
     "build": "run-s build:app build:kernel",
     "build:app": "cross-env NODE_ENV=production VITE_BUILD_TARGET=app vite build",
     "build:kernel": "cross-env NODE_ENV=production VITE_BUILD_TARGET=kernel vite build",

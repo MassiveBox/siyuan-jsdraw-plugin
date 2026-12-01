@@ -36,6 +36,10 @@ jobs:
         run: |
           node scripts/validate_tag.cjs ${{ github.ref }}
 
+      # Validate release notes exist in all languages
+      - name: Validate release notes
+        run: pnpm check-release-notes
+
       # Get pnpm store directory
       - name: Get pnpm store directory
         id: pnpm-cache

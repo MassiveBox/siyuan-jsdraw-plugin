@@ -121,5 +121,11 @@
     "autocorrectMaxRadius": "Radius (px)",
     "resetDefaults": "Reset to defaults",
     "moreSettings": "More settings are available in the plugin settings page."
+  },
+  "releaseNotesLocale": "en",
+  "releaseNotes": {
+    "title": "js-draw: What's New",
+    "remindLater": "Remind me later",
+    "close": "Close"
   }
 }

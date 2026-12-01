@@ -121,5 +121,11 @@
     "autocorrectMaxRadius": "半径（像素）",
     "resetDefaults": "恢复默认值",
     "moreSettings": "更多设置可在插件设置页面中找到。"
+  },
+  "releaseNotesLocale": "zh-CN",
+  "releaseNotes": {
+    "title": "js-draw：更新亮点",
+    "remindLater": "稍后提醒",
+    "close": "关闭"
   }
 }

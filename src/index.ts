@@ -19,6 +19,7 @@ import { overrideMaximumDialogWidth, updateImageColorInversionStyle } from '@/th
 import {PluginEditor} from "@/editor";
 import {getFileBlob} from "@/api";
 import {DATA_PATH, ASSETS_PATH} from "@/const";
+import {ReleaseNotesManager} from "@/release-notes";
 
 export default class DrawJSPlugin extends Plugin {
 
@@ -37,10 +38,7 @@ export default class DrawJSPlugin extends Plugin {
         setupRefreshListener(this);
 
         await this.startConfig();
-        if (this.config.isUpgraded()) {
-            // TODO(update-notification)
-            await this.config.acknowledgeUpgrade();
-        }
+        await new ReleaseNotesManager(this, this.config).showUpgradeNotes();
         await this.startAnalytics();
 
         // keep track of last active protyle, for edit/create shortcut

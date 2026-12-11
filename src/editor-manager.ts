@@ -1,8 +1,9 @@
-import {Dialog, getFrontend, openTab, Plugin} from "siyuan";
+import {Dialog, getFrontend, openTab, Plugin, showMessage} from "siyuan";
 import {PluginEditor} from "@/editor";
 import DrawJSPlugin from "@/index";
 import {ErrorReporter, LockBlockedError, NoFilenameError} from "@/errors";
 import {EditorLock} from "@/lock";
+import {guardDialogClose} from "@/dialog-close-guard";
 import { isSiYuanTopBarDraggable } from "./theme";
 
 interface OpenEditorEntry {
@@ -116,14 +117,20 @@ export class EditorManager {
                 releaseEditor(editor.getElement());
             },
         });
-        editor.setOnClose(async () => {
-            dialog.destroy();
-        });
         dialog.element.querySelector("#DrawingPanel").appendChild(editor.getElement());
-        if(p.config.options.editorOptions.disableDialogResize) {
+
+        let closeEditor: () => void = () => dialog.destroy();
+        if (p.config.options.editorOptions.disableDialogResize) {
+            const guard = guardDialogClose(dialog, {
+                onHint: () => showMessage(
+                    String(p.i18n.pressAgainToClose),
+                    5000, "info", "jsdrawCloseHint",
+                ),
+            });
+            closeEditor = guard.close;
             dialog.element.querySelectorAll('[class*="resize__"]').forEach((el) => el.remove());
         }
-    
+        editor.setOnClose(closeEditor);
     }
 
     async open(p: DrawJSPlugin) {

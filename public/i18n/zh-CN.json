@@ -31,6 +31,7 @@
     "message": "未选中白板，将在当前光标位置创建新白板。是否继续？<br>您可以在触发快捷键前左键点击选中白板。<br>您也可以在插件设置中更改默认行为。"
   },
   "whiteboard": "白板",
+  "pressAgainToClose": "再次按返回键（或 Esc）关闭编辑器。",
   "settings": {
     "name": "js-draw 插件设置",
     "suggestedColors": {
@@ -55,7 +56,7 @@
     },
     "disableDialogResize": {
       "title": "对话框专注模式",
-      "description": "最大化并锁定编辑器对话框的尺寸。仅在启用“在桌面端以对话框打开编辑器”选项时生效。"
+      "description": "最大化并锁定编辑器对话框的尺寸，防止意外关闭编辑器。仅在启用“在桌面端以对话框打开编辑器”选项时生效。"
     },
     "analytics": {
       "title": "分析统计",

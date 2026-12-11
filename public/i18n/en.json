@@ -31,6 +31,7 @@
     "message": "No whiteboard is selected, so a new one will be created at the current cursor position. Proceed?<br>You can select a whiteboard by left-clicking it before triggering the shortcut.<br>You can also change the default behavior in the plugin settings."
   },
   "whiteboard": "Whiteboard",
+  "pressAgainToClose": "Press Back (or Esc) again to close the editor.",
   "settings": {
     "name": "js-draw Plugin Settings",
     "suggestedColors":{
@@ -55,7 +56,7 @@
     },
     "disableDialogResize": {
       "title": "Dialog focus mode",
-      "description": "Maximize and lock the editor dialog size. Only matters if the option \"Open editor as dialog on desktop\" is enabled."
+      "description": "Maximize and lock the editor dialog size, prevent accidental closing of the editor. Only matters if the option \"Open editor as dialog on desktop\" is enabled."
     },
     "analytics": {
       "title": "Analytics",

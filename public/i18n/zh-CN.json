@@ -127,6 +127,9 @@
   "releaseNotes": {
     "title": "js-draw：更新亮点",
     "remindLater": "稍后提醒",
-    "close": "关闭"
+    "close": "关闭",
+    "version": "显示版本更新说明：",
+    "current": "（当前版本）",
+    "noNotes": "此版本暂无更新说明。"
   }
 }

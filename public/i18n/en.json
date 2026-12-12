@@ -127,6 +127,9 @@
   "releaseNotes": {
     "title": "js-draw: What's New",
     "remindLater": "Remind me later",
-    "close": "Close"
+    "close": "Close",
+    "version": "Show notes for:",
+    "current": "(current)",
+    "noNotes": "No release notes available for this version."
   }
 }

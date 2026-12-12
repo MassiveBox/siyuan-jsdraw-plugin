@@ -7,12 +7,13 @@
     import Form from './Form';
 
     export let sections: Array<{ key: string; label: string; items: ISettingItem[] }> = [];
-    export let labels: {
+    export let uiLabels: {
         reset: string;
         resetTitle: string;
         resetMessage: string;
         cancel: string;
         confirm: string;
+        releaseNotes: { title: string; description: string; label: string };
     };
     export let suggestedColors: Record<string, string> = {};
 
@@ -56,8 +57,8 @@
 
     function requestReset() {
         confirmDialog({
-            title: labels.resetTitle,
-            content: labels.resetMessage,
+            title: uiLabels.resetTitle,
+            content: uiLabels.resetMessage,
             confirm: applyDefaults,
         });
     }
@@ -118,14 +119,22 @@
                         </div>
                     </Form.Wrap>
                 {/each}
+                {#if section.key === 'about'}
+                    <Form.Wrap title={uiLabels.releaseNotes.title} description={uiLabels.releaseNotes.description}>
+                        <button
+                            class="b3-button b3-button--outline fn__size200"
+                            on:click={() => dispatch('showReleaseNotes')}
+                        >{uiLabels.releaseNotes.label}</button>
+                    </Form.Wrap>
+                {/if}
             </div>
         {/each}
     </div>
     <div class="b3-dialog__action">
-        <button class="b3-button b3-button--cancel" on:click={requestReset}>{labels.reset}</button>
+        <button class="b3-button b3-button--cancel" on:click={requestReset}>{uiLabels.reset}</button>
         <div class="fn__space"></div>
-        <button class="b3-button b3-button--cancel" on:click={() => dispatch('cancel')}>{labels.cancel}</button>
+        <button class="b3-button b3-button--cancel" on:click={() => dispatch('cancel')}>{uiLabels.cancel}</button>
         <div class="fn__space"></div>
-        <button class="b3-button b3-button--text" on:click={() => dispatch('confirm', {values: collectValues()})}>{labels.confirm}</button>
+        <button class="b3-button b3-button--text" on:click={() => dispatch('confirm', {values: collectValues()})}>{uiLabels.confirm}</button>
     </div>
 </div>

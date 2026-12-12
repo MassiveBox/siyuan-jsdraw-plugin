@@ -34,6 +34,11 @@
   "pressAgainToClose": "再次按返回键（或 Esc）关闭编辑器。",
   "settings": {
     "name": "js-draw 插件设置",
+    "releaseNotesButton": {
+      "title": "更新说明",
+      "description": "查看当前及历史版本的更新说明。",
+      "label": "查看更新说明"
+    },
     "suggestedColors": {
       "white": "白色",
       "black": "黑色",
@@ -94,6 +99,7 @@
     },
     "ui": {
       "groups": {
+        "about": "关于",
         "general": "常规",
         "editor": "编辑器"
       },

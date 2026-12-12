@@ -31,6 +31,16 @@ export class ReleaseNotesManager {
         }
     }
 
+    /** Open the release notes manually */
+    showReleaseNotes(): void {
+        try {
+            const locale = this.plugin.i18n.releaseNotesLocale as string;
+            this.showDialog(locale);
+        } catch (error) {
+            console.warn('[jsdraw] Could not display release notes:', error);
+        }
+    }
+
     private async markAcknowledged(): Promise<void> {
         try {
             await this.config.acknowledgeUpgrade();
@@ -39,7 +49,7 @@ export class ReleaseNotesManager {
         }
     }
 
-    private showDialog(locale: string, onClose: () => void): void {
+    private showDialog(locale: string, onClose?: () => void): void {
         const strings = (this.plugin.i18n as Record<string, any>).releaseNotes as Record<string, string>;
 
         const root = document.createElement('div');
@@ -82,10 +92,14 @@ export class ReleaseNotesManager {
 
         const actions = document.createElement('div');
         actions.className = 'b3-dialog__action';
-        actions.innerHTML = `
-            <button class="b3-button b3-button--cancel">${strings.remindLater}</button>
-            <div class="fn__space"></div>
-            <button class="b3-button b3-button--text">${strings.close}</button>`;
+        if (onClose) {
+            actions.innerHTML = `
+                <button class="b3-button b3-button--cancel">${strings.remindLater}</button>
+                <div class="fn__space"></div>
+                <button class="b3-button b3-button--text">${strings.close}</button>`;
+        } else {
+            actions.innerHTML = `<button class="b3-button b3-button--text">${strings.close}</button>`;
+        }
         root.appendChild(actions);
 
         let acknowledgeOnDestroy = true;
@@ -95,14 +109,19 @@ export class ReleaseNotesManager {
             width: '720px',
             height: '70vh',
             callback: () => {
-                if (acknowledgeOnDestroy) onClose();
+                if (onClose && acknowledgeOnDestroy) onClose();
             },
         });
-        const [remindLater, close] = actions.querySelectorAll('button');
-        remindLater?.addEventListener('click', () => {
-            acknowledgeOnDestroy = false;
-            dialog.destroy();
-        });
-        close?.addEventListener('click', () => dialog.destroy());
+        const buttons = actions.querySelectorAll('button');
+        if (onClose) {
+            const [remindLater, close] = buttons;
+            remindLater?.addEventListener('click', () => {
+                acknowledgeOnDestroy = false;
+                dialog.destroy();
+            });
+            close?.addEventListener('click', () => dialog.destroy());
+        } else {
+            buttons[0]?.addEventListener('click', () => dialog.destroy());
+        }
     }
 }

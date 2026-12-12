@@ -34,6 +34,11 @@
   "pressAgainToClose": "Press Back (or Esc) again to close the editor.",
   "settings": {
     "name": "js-draw Plugin Settings",
+    "releaseNotesButton": {
+      "title": "Release notes",
+      "description": "View release notes for this and previous versions.",
+      "label": "View release notes"
+    },
     "suggestedColors":{
       "white": "White",
       "black": "Black",
@@ -94,6 +99,7 @@
     },
     "ui": {
       "groups": {
+        "about": "About",
         "general": "General",
         "editor": "Editor"
       },

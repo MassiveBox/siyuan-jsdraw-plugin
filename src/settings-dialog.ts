@@ -11,6 +11,7 @@ import {
 } from '@/config-schema';
 import {ErrorReporter, InvalidBackgroundColorError} from '@/errors';
 import {updateImageColorInversionStyle} from '@/theme';
+import {ReleaseNotesManager} from '@/release-notes';
 
 type SettingsPlugin = Plugin & { config: PluginConfig };
 
@@ -71,15 +72,17 @@ export function openSettingsDialog(plugin: SettingsPlugin): void {
     };
 
     const sections: Section[] = [
+        {key: 'about', label: ui.groups.about, items: []},
         {key: 'general', label: ui.groups.general, items: buildItems('general', plugin.config.options, strings, ui)},
         {key: 'editor', label: ui.groups.editor, items: buildItems('editor', plugin.config.options, strings, ui)},
     ];
-    const labels = {
+    const uiLabels = {
         reset: ui.reset,
         resetTitle: ui.resetConfirmTitle,
         resetMessage: ui.resetConfirmMessage,
-        cancel: window.siyuan.languages.cancel ?? 'Cancel',
-        confirm: window.siyuan.languages.confirm ?? 'Save',
+        cancel: window.siyuan.languages.cancel,
+        confirm: window.siyuan.languages.confirm,
+        releaseNotes: strings.releaseNotesButton,
     };
 
     const {component, close} = svelteDialog({
@@ -87,11 +90,13 @@ export function openSettingsDialog(plugin: SettingsPlugin): void {
         width: '720px',
         constructor: (container) => new SettingsDialog({
             target: container,
-            props: {sections, labels, suggestedColors},
+            props: {sections, uiLabels, suggestedColors},
         }),
     });
 
     component.$on('cancel', () => close());
+
+    component.$on('showReleaseNotes', () => new ReleaseNotesManager(plugin, plugin.config).showReleaseNotes());
 
     component.$on('confirm', (event: CustomEvent<{values: Record<string, any>}>) => {
         const values = event.detail.values;

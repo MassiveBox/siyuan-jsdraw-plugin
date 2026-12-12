@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { guardDialogClose } from './dialog-close-guard';
+import { DEFAULT_CONFIRM_WINDOW_MS, guardDialogClose } from './dialog-close-guard';
+
+const FIRST_ATTEMPT_AT = 1000;
 
 function makeDialog() {
     const destroy = vi.fn();
@@ -10,7 +12,7 @@ describe('guardDialogClose', () => {
     it('rejects the first close attempt and shows a hint', () => {
         const { dialog, destroy } = makeDialog();
         const onHint = vi.fn();
-        guardDialogClose(dialog, { now: () => 1000, onHint });
+        guardDialogClose(dialog, { now: () => FIRST_ATTEMPT_AT, onHint });
 
         dialog.destroy();
 
@@ -19,19 +21,19 @@ describe('guardDialogClose', () => {
     });
 
     it('allows a second attempt within the confirmation window', () => {
-        let time = 1000;
+        let time = FIRST_ATTEMPT_AT;
         const { dialog, destroy } = makeDialog();
         guardDialogClose(dialog, { now: () => time, onHint: () => {} });
 
         dialog.destroy();
-        time = 4000;
+        time = FIRST_ATTEMPT_AT + DEFAULT_CONFIRM_WINDOW_MS - 500;
         dialog.destroy();
 
         expect(destroy).toHaveBeenCalledTimes(1);
     });
 
     it('forwards options from the confirming attempt', () => {
-        let time = 1000;
+        let time = FIRST_ATTEMPT_AT;
         const { dialog, destroy } = makeDialog();
         guardDialogClose(dialog, { now: () => time, onHint: () => {} });
 
@@ -44,13 +46,13 @@ describe('guardDialogClose', () => {
     });
 
     it('treats a late attempt as a new first attempt', () => {
-        let time = 1000;
+        let time = FIRST_ATTEMPT_AT;
         const { dialog, destroy } = makeDialog();
         const onHint = vi.fn();
         guardDialogClose(dialog, { now: () => time, onHint });
 
         dialog.destroy();
-        time = 6001;
+        time = FIRST_ATTEMPT_AT + DEFAULT_CONFIRM_WINDOW_MS + 1;
         dialog.destroy();
 
         expect(destroy).not.toHaveBeenCalled();
@@ -58,7 +60,7 @@ describe('guardDialogClose', () => {
     });
 
     it('ignores duplicate native events arriving immediately', () => {
-        let time = 1000;
+        let time = FIRST_ATTEMPT_AT;
         const { dialog, destroy } = makeDialog();
         const onHint = vi.fn();
         guardDialogClose(dialog, { now: () => time, onHint });
@@ -74,7 +76,7 @@ describe('guardDialogClose', () => {
     it('closes immediately through the explicit close path', () => {
         const { dialog, destroy } = makeDialog();
         const onHint = vi.fn();
-        const guard = guardDialogClose(dialog, { now: () => 1000, onHint });
+        const guard = guardDialogClose(dialog, { now: () => FIRST_ATTEMPT_AT, onHint });
 
         guard.close();
 

@@ -14,7 +14,7 @@ export interface DialogCloseGuardOptions {
     /** Injectable clock, mainly for tests. */
     now?: () => number;
     /** Called on a rejected first attempt so the user learns how to close. */
-    onHint?: () => void;
+    onHint?: (confirmWindowMs: number) => void;
 }
 
 export interface DialogCloseGuard {
@@ -22,7 +22,7 @@ export interface DialogCloseGuard {
     close(): void;
 }
 
-const DEFAULT_CONFIRM_WINDOW_MS = 5000;
+export const DEFAULT_CONFIRM_WINDOW_MS = 3000;
 const DEFAULT_DUPLICATE_EVENT_MS = 100;
 
 export function guardDialogClose(
@@ -49,7 +49,7 @@ export function guardDialogClose(
             }
         }
         firstAttemptAt = timestamp;
-        onHint();
+        onHint(confirmWindowMs);
     };
 
     return {

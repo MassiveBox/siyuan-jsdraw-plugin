@@ -122,9 +122,9 @@ export class EditorManager {
         let closeEditor: () => void = () => dialog.destroy();
         if (p.config.options.editorOptions.disableDialogResize) {
             const guard = guardDialogClose(dialog, {
-                onHint: () => showMessage(
+                onHint: (confirmWindowMs) => showMessage(
                     String(p.i18n.pressAgainToClose),
-                    5000, "info", "jsdrawCloseHint",
+                    confirmWindowMs, "info", "jsdrawCloseHint",
                 ),
             });
             closeEditor = guard.close;

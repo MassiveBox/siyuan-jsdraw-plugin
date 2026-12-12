@@ -13,6 +13,7 @@
         resetMessage: string;
         cancel: string;
         confirm: string;
+        about: { title: string; description: string };
         releaseNotes: { title: string; description: string; label: string };
     };
     export let suggestedColors: Record<string, string> = {};
@@ -120,6 +121,7 @@
                     </Form.Wrap>
                 {/each}
                 {#if section.key === 'about'}
+                    <Form.Wrap title={uiLabels.about.title} description={uiLabels.about.description} />
                     <Form.Wrap title={uiLabels.releaseNotes.title} description={uiLabels.releaseNotes.description}>
                         <button
                             class="b3-button b3-button--outline fn__size200"

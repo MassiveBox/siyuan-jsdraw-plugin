@@ -82,6 +82,7 @@ export function openSettingsDialog(plugin: SettingsPlugin): void {
         resetMessage: ui.resetConfirmMessage,
         cancel: window.siyuan.languages.cancel,
         confirm: window.siyuan.languages.confirm,
+        about: strings.about,
         releaseNotes: strings.releaseNotesButton,
     };
 

@@ -34,6 +34,10 @@
   "pressAgainToClose": "再次按返回键（或 Esc）关闭编辑器。",
   "settings": {
     "name": "js-draw 插件设置",
+    "about": {
+      "title": "思源笔记 js-draw 插件",
+      "description": "一个基于 <a href=\"https://git.boxo.cc/massivebox/js-draw\">js-draw</a> 的思源笔记自由绘图插件。<br /><a href=\"https://git.boxo.cc/massivebox/siyuan-jsdraw-plugin\">源代码</a> - <a href='https://s.boxo.cc/jsdraw-plugin-instructions-zh-cn'>使用说明</a> - <a href=\"https://s.boxo.cc/jsdraw-plugin-donate\">支持开发</a>"
+    },
     "releaseNotesButton": {
       "title": "更新说明",
       "description": "查看当前及历史版本的更新说明。",

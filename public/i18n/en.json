@@ -34,6 +34,10 @@
   "pressAgainToClose": "Press Back (or Esc) again to close the editor.",
   "settings": {
     "name": "js-draw Plugin Settings",
+    "about": {
+      "title": "SiYuan js-draw Plugin",
+      "description": "A plugin for freehand drawing in SiYuan, based on <a href=\"https://git.boxo.cc/massivebox/js-draw\">js-draw</a>.<br /><a href=\"https://git.boxo.cc/massivebox/siyuan-jsdraw-plugin\">Source code</a> - <a href='https://s.boxo.cc/jsdraw-plugin-instructions'>Usage instructions</a> - <a href=\"https://s.boxo.cc/jsdraw-plugin-donate\">Support the development</a>"
+    },
     "releaseNotesButton": {
       "title": "Release notes",
       "description": "View release notes for this and previous versions.",
